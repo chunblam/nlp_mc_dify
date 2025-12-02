@@ -16,20 +16,23 @@ public class ModConfig {
     private static final Logger LOGGER = LoggerFactory.getLogger("modid");
     private static final String CONFIG_FILE_NAME = "dify-api-config.json";
 
-    public static String API_KEY = "";
+    public static String API_KEY = "app-Fvcn0rvxZIyD8zG5nswlRfyU";
     public static String BASE_URL = "https://api.dify.ai/v1";
 
     public static void load() {
         try {
             Path configDir = FabricLoader.getInstance().getConfigDir();
             File configFile = new File(configDir.toFile(), CONFIG_FILE_NAME);
-
+            System.out.println(configFile);
             // 如果配置文件不存在，创建默认配置
             if (!configFile.exists()) {
                 createDefaultConfig(configFile);
                 LOGGER.warn("请在 config/dify-api-config.json 中配置你的Dify API密钥");
                 return;
             }
+
+            //如果文件存在，更新文件的内容
+            // TODO
 
             // 读取并解析配置文件
             String content = Files.readString(configFile.toPath());
@@ -66,7 +69,7 @@ public class ModConfig {
     private static void createDefaultConfig(File configFile) throws IOException {
         try (FileWriter writer = new FileWriter(configFile)) {
             JsonObject config = new JsonObject();
-            config.addProperty("api_key", "你的API密钥");
+            config.addProperty("api_key", API_KEY);
             config.addProperty("base_url", "https://api.dify.ai/v1");
             config.addProperty("instruction", "请在此填写你的Dify API密钥");
 
