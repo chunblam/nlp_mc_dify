@@ -1,0 +1,12 @@
+brewing
+enchanting
+mob
+block
+item
+biome
+status_effect
+crafting
+smelting
+smithing
+generated_structure
+redstone_circuits
